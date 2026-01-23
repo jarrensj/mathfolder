@@ -6,20 +6,31 @@ import Folder from './components/Folder';
 export default function Home() {
   const files = [
     {
-      name: 'app coming soon',
-      href: '',
-      iconType: 'link' as const
+      type: 'folder' as const,
+      name: 'apps',
+      files: [
+        {
+          name: 'Color Cape',
+          href: 'https://colorcape.app',
+          iconType: 'link' as const
+        },
+        {
+          name: 'capypaste',
+          href: 'https://capypaste.com',
+          iconType: 'link' as const
+        },
+        {
+          name: 'MatchaFilter',
+          href: 'https://matchafilter.com',
+          iconType: 'link' as const
+        }
+      ]
     },
     {
       name: 'contact',
       href: 'mailto:contact@mathfolder.com',
       iconType: 'envelope' as const
     },
-    // {
-    //   name: 'file2',
-    //   href: '',
-    //   iconType: 'file' as const
-    // },
     {
       name: 'team',
       href: 'https://kwaji.com',
