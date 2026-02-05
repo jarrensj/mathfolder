@@ -28,7 +28,7 @@ export default function Home() {
     },
     {
       name: 'contact',
-      href: 'mailto:contact@mathfolder.com',
+      href: 'mailto:contact@colorcape.app',
       iconType: 'envelope' as const
     },
     {
