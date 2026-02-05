@@ -1,15 +1,31 @@
 import React, { useState } from 'react';
 import { Folder as FolderIcon, ChevronRight, ChevronDown } from 'lucide-react';
 import File from './File';
+import SubFolder from './SubFolder';
 import { IconType } from '../types/icons';
 
-interface FolderProps {
+interface FileItem {
+  type?: 'file';
+  name: string;
+  href: string;
+  iconType?: IconType;
+}
+
+interface SubFolderItem {
+  type: 'folder';
   name: string;
   files: Array<{
     name: string;
     href: string;
     iconType?: IconType;
   }>;
+}
+
+type FolderItem = FileItem | SubFolderItem;
+
+interface FolderProps {
+  name: string;
+  files: Array<FolderItem>;
 }
 
 const Folder = ({ name, files }: FolderProps) => {
@@ -41,13 +57,21 @@ const Folder = ({ name, files }: FolderProps) => {
         isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
       }`}>
         <div className="border-l-2 border-gray-200 pl-4 py-2 space-y-1">
-          {files.map((file, index) => (
-            <File 
-              key={index}
-              name={file.name}
-              href={file.href}
-              iconType={file.iconType}
-            />
+          {files.map((item, index) => (
+            item.type === 'folder' ? (
+              <SubFolder
+                key={index}
+                name={item.name}
+                files={item.files}
+              />
+            ) : (
+              <File
+                key={index}
+                name={item.name}
+                href={item.href}
+                iconType={item.iconType}
+              />
+            )
           ))}
         </div>
       </div>
