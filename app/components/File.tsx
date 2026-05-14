@@ -8,9 +8,10 @@ interface FileProps {
   href?: string;
   iconType?: IconType;
   note?: string;
+  noteHref?: string;
 }
 
-const File = ({ name, href, iconType = 'file', note }: FileProps) => {
+const File = ({ name, href, iconType = 'file', note, noteHref }: FileProps) => {
   const getIcon = () => {
     switch (iconType) {
       case 'link': return <LinkIcon size={16} />;
@@ -30,9 +31,20 @@ const File = ({ name, href, iconType = 'file', note }: FileProps) => {
           {name}
         </span>
         {note && (
-          <span className="text-gray-400 text-xs italic">
-            {note}
-          </span>
+          noteHref ? (
+            <Link
+              href={noteHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-blue-600 text-xs italic underline-offset-2 hover:underline transition-colors duration-200"
+            >
+              {note}
+            </Link>
+          ) : (
+            <span className="text-gray-400 text-xs italic">
+              {note}
+            </span>
+          )
         )}
       </div>
     );

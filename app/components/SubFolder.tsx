@@ -10,6 +10,7 @@ interface SubFolderProps {
     href?: string;
     iconType?: IconType;
     note?: string;
+    noteHref?: string;
   }>;
 }
 
@@ -49,6 +50,7 @@ const SubFolder = ({ name, files }: SubFolderProps) => {
               href={file.href}
               iconType={file.iconType}
               note={file.note}
+              noteHref={file.noteHref}
             />
           ))}
         </div>

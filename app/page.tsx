@@ -23,17 +23,20 @@ export default function Home() {
         {
           name: 'capytrader',
           iconType: 'file' as const,
-          note: '(dm for access)'
+          note: '(dm for access)',
+          noteHref: 'https://x.com/jarrensj'
         },
         {
           name: 'findthewallet',
           iconType: 'file' as const,
-          note: '(dm for access)'
+          note: '(dm for access)',
+          noteHref: 'https://x.com/jarrensj'
         },
         {
           name: 'layup searcher',
           iconType: 'file' as const,
-          note: '(dm for access)'
+          note: '(dm for access)',
+          noteHref: 'https://x.com/jarrensj'
         }
       ]
     },

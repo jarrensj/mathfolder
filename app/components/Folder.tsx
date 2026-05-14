@@ -10,6 +10,7 @@ interface FileItem {
   href?: string;
   iconType?: IconType;
   note?: string;
+  noteHref?: string;
 }
 
 interface SubFolderItem {
@@ -20,6 +21,7 @@ interface SubFolderItem {
     href?: string;
     iconType?: IconType;
     note?: string;
+    noteHref?: string;
   }>;
 }
 
@@ -73,6 +75,7 @@ const Folder = ({ name, files }: FolderProps) => {
                 href={item.href}
                 iconType={item.iconType}
                 note={item.note}
+                noteHref={item.noteHref}
               />
             )
           ))}
