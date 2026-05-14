@@ -5,11 +5,12 @@ import { IconType } from '../types/icons';
 
 interface FileProps {
   name: string;
-  href: string;
+  href?: string;
   iconType?: IconType;
+  note?: string;
 }
 
-const File = ({ name, href, iconType = 'file' }: FileProps) => {
+const File = ({ name, href, iconType = 'file', note }: FileProps) => {
   const getIcon = () => {
     switch (iconType) {
       case 'link': return <LinkIcon size={16} />;
@@ -19,10 +20,28 @@ const File = ({ name, href, iconType = 'file' }: FileProps) => {
     }
   };
 
+  if (!href) {
+    return (
+      <div className="flex items-center gap-2 p-2 rounded-md group">
+        <span className="text-gray-400">
+          {getIcon()}
+        </span>
+        <span className="text-gray-600 text-sm">
+          {name}
+        </span>
+        {note && (
+          <span className="text-gray-400 text-xs italic">
+            {note}
+          </span>
+        )}
+      </div>
+    );
+  }
+
   const isMailto = href.startsWith('mailto:');
 
   return (
-    <Link 
+    <Link
       href={href}
       target={isMailto ? undefined : '_blank'}
       rel={isMailto ? undefined : 'noopener noreferrer'}

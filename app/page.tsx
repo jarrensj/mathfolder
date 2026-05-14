@@ -17,6 +17,27 @@ export default function Home() {
       ]
     },
     {
+      type: 'folder' as const,
+      name: 'trading apps',
+      files: [
+        {
+          name: 'capytrader',
+          iconType: 'file' as const,
+          note: '(dm for access)'
+        },
+        {
+          name: 'findthewallet',
+          iconType: 'file' as const,
+          note: '(dm for access)'
+        },
+        {
+          name: 'layup searcher',
+          iconType: 'file' as const,
+          note: '(dm for access)'
+        }
+      ]
+    },
+    {
       name: 'contact',
       href: 'mailto:contact@colorcape.app',
       iconType: 'envelope' as const

@@ -7,8 +7,9 @@ import { IconType } from '../types/icons';
 interface FileItem {
   type?: 'file';
   name: string;
-  href: string;
+  href?: string;
   iconType?: IconType;
+  note?: string;
 }
 
 interface SubFolderItem {
@@ -16,8 +17,9 @@ interface SubFolderItem {
   name: string;
   files: Array<{
     name: string;
-    href: string;
+    href?: string;
     iconType?: IconType;
+    note?: string;
   }>;
 }
 
@@ -70,6 +72,7 @@ const Folder = ({ name, files }: FolderProps) => {
                 name={item.name}
                 href={item.href}
                 iconType={item.iconType}
+                note={item.note}
               />
             )
           ))}
