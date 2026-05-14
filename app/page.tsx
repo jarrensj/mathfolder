@@ -10,18 +10,8 @@ export default function Home() {
       name: 'apps',
       files: [
         {
-          name: 'Color Cape',
-          href: 'https://colorcape.app',
-          iconType: 'link' as const
-        },
-        {
           name: 'capypaste',
           href: 'https://capypaste.com',
-          iconType: 'link' as const
-        },
-        {
-          name: 'MatchaFilter',
-          href: 'https://matchafilter.com',
           iconType: 'link' as const
         }
       ]
