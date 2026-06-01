@@ -13,6 +13,11 @@ export default function Home() {
           name: 'capypaste',
           href: 'https://capypaste.com',
           iconType: 'link' as const
+        },
+        {
+          name: 'backlighter',
+          href: 'https://backlighter.com',
+          iconType: 'link' as const
         }
       ]
     },
