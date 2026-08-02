@@ -18,6 +18,11 @@ export default function Home() {
           name: 'backlighter',
           href: 'https://backlighter.com',
           iconType: 'link' as const
+        },
+        {
+          name: 'texttcg',
+          href: 'https://texttcg.com',
+          iconType: 'link' as const
         }
       ]
     },
