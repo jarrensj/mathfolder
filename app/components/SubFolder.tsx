@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { Folder as FolderIcon, ChevronRight, ChevronDown } from 'lucide-react';
 import File from './File';
