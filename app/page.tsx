@@ -18,6 +18,11 @@ export default function Home() {
           name: 'backlighter',
           href: 'https://backlighter.com',
           iconType: 'link' as const
+        },
+        {
+          name: 'pnljournal',
+          href: 'https://pnljournal.com',
+          iconType: 'link' as const
         }
       ]
     },
