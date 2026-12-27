@@ -1,9 +1,24 @@
-'use client';
-
-import React from 'react';
 import Folder from './components/Folder';
 
+function getDiscordUrl(): string | undefined {
+  const raw = process.env.DISCORD_URL?.trim();
+  if (!raw) return undefined;
+
+  try {
+    const url = new URL(raw);
+    if (url.protocol === 'http:' || url.protocol === 'https:') {
+      return url.toString();
+    }
+  } catch {
+    return undefined;
+  }
+
+  return undefined;
+}
+
 export default function Home() {
+  const discordUrl = getDiscordUrl();
+
   const files = [
     {
       type: 'folder' as const,
@@ -59,7 +74,16 @@ export default function Home() {
       name: 'team',
       href: 'https://kwaji.com',
       iconType: 'people' as const
-    }
+    },
+    ...(discordUrl
+      ? [
+          {
+            name: 'discord',
+            href: discordUrl,
+            iconType: 'link' as const
+          }
+        ]
+      : [])
   ];
 
   return (
