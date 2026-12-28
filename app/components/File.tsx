@@ -14,38 +14,41 @@ interface FileProps {
 const File = ({ name, href, iconType = 'file', note, noteHref }: FileProps) => {
   const getIcon = () => {
     switch (iconType) {
-      case 'link': return <LinkIcon size={16} />;
-      case 'envelope': return <Mail size={16} />;
-      case 'people': return <Users size={16} />;
-      default: return <FileIcon size={16} />;
+      case 'link': return <LinkIcon size={16} strokeWidth={1.75} />;
+      case 'envelope': return <Mail size={16} strokeWidth={1.75} />;
+      case 'people': return <Users size={16} strokeWidth={1.75} />;
+      default: return <FileIcon size={16} strokeWidth={1.75} />;
     }
   };
 
   if (!href) {
     return (
-      <div className="flex items-center gap-2 p-2 rounded-md group">
-        <span className="text-gray-400">
+      <div className="flex items-start gap-2 p-2 rounded-md group">
+        <span className="text-ink/40 shrink-0 mt-0.5">
           {getIcon()}
         </span>
-        <span className="text-gray-600 text-sm">
-          {name}
+        {/* Name and note never break mid-phrase; on a narrow screen the note drops below the name. */}
+        <span className="flex flex-wrap items-baseline gap-x-2">
+          <span className="text-ink/70 text-sm whitespace-nowrap">
+            {name}
+          </span>
+          {note && (
+            noteHref ? (
+              <Link
+                href={noteHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ink/40 hover:text-accent text-xs italic whitespace-nowrap underline-offset-2 hover:underline transition-colors duration-200"
+              >
+                {note}
+              </Link>
+            ) : (
+              <span className="text-ink/40 text-xs italic whitespace-nowrap">
+                {note}
+              </span>
+            )
+          )}
         </span>
-        {note && (
-          noteHref ? (
-            <Link
-              href={noteHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-blue-600 text-xs italic underline-offset-2 hover:underline transition-colors duration-200"
-            >
-              {note}
-            </Link>
-          ) : (
-            <span className="text-gray-400 text-xs italic">
-              {note}
-            </span>
-          )
-        )}
       </div>
     );
   }
@@ -57,12 +60,12 @@ const File = ({ name, href, iconType = 'file', note, noteHref }: FileProps) => {
       href={href}
       target={isMailto ? undefined : '_blank'}
       rel={isMailto ? undefined : 'noopener noreferrer'}
-      className="flex items-center gap-2 p-2 hover:bg-blue-50 rounded-md cursor-pointer transition-all duration-200 group"
+      className="flex items-center gap-2 p-2 hover:bg-ink/5 rounded-md cursor-pointer transition-all duration-200 group"
     >
-      <span className="text-gray-500 group-hover:text-blue-600 transition-colors duration-200">
+      <span className="text-ink/50 group-hover:text-accent transition-colors duration-200">
         {getIcon()}
       </span>
-      <span className="text-gray-700 group-hover:text-blue-700 transition-colors duration-200 text-sm">
+      <span className="text-ink/80 group-hover:text-accent transition-colors duration-200 text-sm">
         {name}
       </span>
     </Link>
