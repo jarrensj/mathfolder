@@ -1,9 +1,8 @@
-'use client';
-
-import React from 'react';
 import Folder from './components/Folder';
 
 export default function Home() {
+  const discordUrl = process.env.DISCORD_URL?.trim();
+
   const files = [
     {
       type: 'folder' as const,
@@ -55,6 +54,15 @@ export default function Home() {
       href: 'mailto:contact@mathfolder.com',
       iconType: 'envelope' as const
     },
+    ...(discordUrl
+      ? [
+          {
+            name: 'discord',
+            href: discordUrl,
+            iconType: 'link' as const
+          }
+        ]
+      : []),
     {
       name: 'team',
       href: 'https://kwaji.com',
