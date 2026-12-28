@@ -42,25 +42,26 @@ const Folder = ({ name, files }: FolderProps) => {
   return (
     <div className="select-none">
       <div 
-        className="flex items-center gap-2 p-3 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-200 group"
+        className="flex items-center gap-2 p-3 hover:bg-ink/5 rounded-lg cursor-pointer transition-colors duration-200 group"
         onClick={toggleFolder}
       >
-        <div className="transition-transform duration-200">
+        <div className="text-ink/50 transition-transform duration-200">
           {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
         </div>
-        <FolderIcon 
-          size={20} 
-          className="text-yellow-400 group-hover:text-blue-600 transition-colors duration-200"
+        <FolderIcon
+          size={20}
+          strokeWidth={1.75}
+          className="text-yellow-400 group-hover:text-accent transition-colors duration-200"
         />
-        <span className="font-medium text-gray-800 group-hover:text-blue-600 transition-colors duration-200">
+        <span className="font-medium text-ink group-hover:text-accent transition-colors duration-200">
           {name}
         </span>
       </div>
-      
+
       <div className={`ml-6 overflow-hidden transition-all duration-300 ease-in-out ${
         isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
       }`}>
-        <div className="border-l-2 border-gray-200 pl-4 py-2 space-y-1">
+        <div className="border-l border-ink/15 pl-4 py-2 space-y-1">
           {files.map((item, index) => (
             item.type === 'folder' ? (
               <SubFolder

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Backdrop from './components/Backdrop';
 import Folder from './components/Folder';
 
 export default function Home() {
@@ -63,13 +64,16 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-8">
-      <div className="w-full max-w-2xl">
-        <Folder 
-          name="Math Folder" 
-          files={files}
-        />
+    <>
+      <Backdrop />
+      <div className="relative min-h-screen flex items-center justify-center p-5 sm:p-8">
+        <div className="w-full max-w-2xl">
+          <Folder
+            name="Math Folder"
+            files={files}
+          />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

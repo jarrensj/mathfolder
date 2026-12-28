@@ -1,3 +1,42 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  /* "r g b" triplets: usable with Tailwind's opacity modifiers (text-ink/60)
+     and read by the WebGL backdrop, so the theme lives in one place. */
+  --paper: 252 252 250;
+  --ink: 17 24 39;
+  --accent: 37 99 235;
+  /* One square of graph paper. The chart's candles sit one per square. */
+  --cell: 20px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --cell: 16px;
+  }
+}
+
+html,
+body {
+  background-color: rgb(var(--paper));
+}
+
+@layer components {
+  /* Graph paper: a fine grid with a heavier line every fifth square. */
+  .graph-paper {
+    background-image:
+      linear-gradient(to right, rgb(var(--accent) / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--accent) / 0.07) 1px, transparent 1px),
+      linear-gradient(to right, rgb(var(--accent) / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--accent) / 0.05) 1px, transparent 1px);
+    background-size:
+      calc(var(--cell) * 5) calc(var(--cell) * 5),
+      calc(var(--cell) * 5) calc(var(--cell) * 5),
+      var(--cell) var(--cell),
+      var(--cell) var(--cell);
+    /* Start one pixel off-screen so no line hugs the top and left edges. */
+    background-position: -1px -1px;
+  }
+}
